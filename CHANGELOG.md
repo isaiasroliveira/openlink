@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Responsive WebP portrait variants (`eu-480.webp`, `eu-900.webp`, `eu-1440.webp`) with `srcSet` and `sizes` fallback to `eu.png`.
+- Static `<meta name="robots" content="noindex" />` injection in generated `dist/404.html`.
+- Expanded test coverage for `App` routing, `noindex` cleanup, clipboard failure fallbacks, and toast timer resets.
+
+### Changed
+
+- Redesigned profile layout with width-proportional portrait framing, multi-layer progressive blur, centered single-line identity, primary white CTA pill paired with a circular frosted share button, frosted bio container, and framed light desktop presentation.
+- Split stylesheets into `base.css`, `portrait.css`, and `profile.css` with container-unit fallbacks and improved AA contrast.
+- Preserved natural accessible names on social link cards using visually hidden new-tab hints.
+- Updated desktop and mobile screenshots in `docs/screenshots/`.
+
 ## [1.3.3] - 2026-09-07
 
 ### Changed
