@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import { copyFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 export default defineConfig({
   plugins: [
@@ -8,9 +8,14 @@ export default defineConfig({
     {
       name: "static-not-found",
       async writeBundle() {
-        await copyFile(new URL("./dist/index.html", import.meta.url), new URL("./dist/404.html", import.meta.url));
+        const html = await readFile(new URL("./dist/index.html", import.meta.url), "utf8");
+        const notFoundHtml = html.replace(
+          "</head>",
+          '    <meta name="robots" content="noindex" />\n  </head>',
+        );
+        await writeFile(new URL("./dist/404.html", import.meta.url), notFoundHtml, "utf8");
       },
     },
   ],
-  test: { environment: "jsdom", include: ["src/tests/**/*.test.tsx"], restoreMocks: true },
+  test: { environment: "jsdom", include: ["src/tests/**/*.test.{ts,tsx}"], restoreMocks: true },
 });
